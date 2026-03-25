@@ -1,4 +1,32 @@
-# Handy
+# Handy-CN
+
+> 基于 [Handy](https://github.com/cjpais/Handy) 的中文优化分支 🦞
+
+## 🆕 本次更新 (v0.8.0-cn)
+
+- **🌐 OpenAI 兼容 ASR API** — 支持 Groq、Cerebras 等云端 Whisper API，无需本地 GPU
+- **🔊 保留 SenseVoice 本地模型** — 最适合中文的本地语音识别，中英日韩粤语通吃
+- **⌫ 空格代替标点** — 一键开关，转录结果中的标点符号全部替换为空格
+- **🔧 正则替换** — 自定义多条正则规则，按顺序对转录结果进行文本替换
+- **⚡ GitHub Actions 自动构建** — 推送代码自动打包 Windows 安装包
+
+### 使用方法
+
+1. 安装后进入 **模型设置** 页面
+2. 选择 **云端 ASR (OpenAI 格式)**，填入 API Key、Base URL、模型名
+3. 或选择 **本地模型 (SenseVoice)** 下载离线模型
+4. 在 **高级设置 → 文本处理** 中开启标点替换和正则规则
+
+### ASR API 配置示例
+
+| 服务商 | Base URL | 模型 |
+|--------|----------|------|
+| Groq | `https://api.groq.com/openai/v1` | `whisper-large-v3-turbo` |
+| Cerebras | `https://api.cerebras.ai/v1` | `whisper-large-v3` |
+
+---
+
+# Handy (原版)
 
 [![Discord](https://img.shields.io/badge/Discord-%235865F2.svg?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/WVBeWsNXK4)
 
