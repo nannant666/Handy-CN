@@ -1,7 +1,7 @@
 name: "Build Windows"
 
 on:
-  workflow_dispatch:  # 手动触发
+  workflow_dispatch:
   push:
     branches: [main]
 
@@ -42,14 +42,6 @@ jobs:
           version: 1.4.309.0
           cache: true
 
-      - name: Shorten build path
-        shell: pwsh
-        run: |
-          $drive = Split-Path -Qualifier $env:GITHUB_WORKSPACE
-          $targetDir = "$drive\t"
-          New-Item -ItemType Directory -Force -Path $targetDir | Out-Null
-          echo "CARGO_TARGET_DIR=$targetDir" >> $env:GITHUB_ENV
-
       - name: Install frontend dependencies
         run: bun install
 
@@ -58,13 +50,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          args: ""
-
-      - name: Upload Windows artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: handy-windows-x64
-          path: |
-            D:/t/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
-            D:/t/x86_64-pc-windows-msvc/release/bundle/msi/*.msi
-          retention-days: 30
+          tagName: v__VERSION__
+          releaseName: "Handy-CN v__VERSION__"
+          releaseDraft: true
+          includeDebug: false
